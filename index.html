@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Đề cương Ôn thi Cuối kỳ HSK 1 — CHI 101 K (Trắc nghiệm · Tự luận · Phát âm)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-seal" aria-hidden="true">汉</div>
+      <div class="brand-info">
+        <div class="brand-title">Đề cương Cuối kỳ HSK 1</div>
+        <div class="brand-sub">Huỳnh Ngọc Nhật Linh · CHI 101 K · Bài 1–15 &amp; PDF</div>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <button type="button" id="btnTogglePinyin" class="ctrl-chip active" aria-pressed="true" title="Bật hoặc tắt hiển thị phiên âm Pinyin">
+        <span>Pinyin</span>
+      </button>
+      <button type="button" id="btnToggleVi" class="ctrl-chip active" aria-pressed="true" title="Bật hoặc tắt dịch nghĩa tiếng Việt">
+        <span>Nghĩa</span>
+      </button>
+      <button type="button" id="btnToggleTheme" class="icon-btn" aria-label="Đổi chế độ Sáng / Tối" title="Chế độ Sáng / Tối"></button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Điều hướng chính và danh sách bài học">
+      <nav id="sidebarMainNav" aria-label="Chức năng chính"></nav>
+      <div class="sidebar-section-title">Phạm vi &amp; 15 Bài học</div>
+      <div id="sidebarLessons" class="lesson-sidebar-list"></div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Global Pronunciation Control Bar -->
+      <div class="audio-bar" role="region" aria-label="Điều khiển phát âm tiếng Trung">
+        <div class="audio-bar-left">
+          <div class="audio-status">
+            <span class="audio-dot" id="audioStatusDot"></span>
+            <span id="audioStatusText">Phát âm tiếng Trung (zh-CN)</span>
+          </div>
+          <div class="speed-group" role="group" aria-label="Tốc độ đọc">
+            <button type="button" class="speed-btn" data-speed="0.65" title="Đọc chậm để nghe rõ thanh điệu">0.65×</button>
+            <button type="button" class="speed-btn active" data-speed="0.85" title="Tốc độ vừa cho người học">0.85×</button>
+            <button type="button" class="speed-btn" data-speed="1.0" title="Tốc độ chuẩn tự nhiên">1.0×</button>
+          </div>
+        </div>
+        <div class="row-actions">
+          <select id="voiceSelect" class="voice-select" aria-label="Chọn giọng đọc tiếng Trung" style="display:none;"></select>
+          <button type="button" id="btnStopAudio" class="btn btn-secondary btn-sm" title="Dừng phát âm đang đọc">Dừng đọc</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Active View -->
+      <div id="mainView"></div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav id="bottomNav" class="bottom-nav" aria-label="Điều hướng điện thoại"></nav>
+
+  <!-- Data & App Modules -->
+  <script src="js/speech.js"></script>
+  <script src="js/data-lessons-1-6.js"></script>
+  <script src="js/data-lessons-7-11.js"></script>
+  <script src="js/data-lessons-12-15.js"></script>
+  <script src="js/data-pdf-special.js"></script>
+  <script src="js/data-mock-exam.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
